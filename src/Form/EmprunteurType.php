@@ -4,8 +4,6 @@ namespace App\Form;
 
 use App\Entity\Emprunteur;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -13,10 +11,11 @@ class EmprunteurType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Sans type précisé (null), Symfony le déduit de l'entité
         $builder
-            ->add('nom', TextType::class, ['label' => 'Nom'])
-            ->add('prenom', TextType::class, ['label' => 'Prénom'])
-            ->add('email', EmailType::class, ['label' => 'Email'])
+            ->add('nom')
+            ->add('prenom', null, ['label' => 'Prénom'])
+            ->add('email')
         ;
     }
 

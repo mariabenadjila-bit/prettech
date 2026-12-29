@@ -19,16 +19,14 @@ class MaterielRepository extends ServiceEntityRepository
      *
      * @return Materiel[]
      */
-    public function findByFiltres(?int $categorieId, ?string $etat, ?string $motCle): array
+    public function findByFiltres(?string $categorie, ?string $etat, ?string $motCle): array
     {
         $qb = $this->createQueryBuilder('m')
-            ->innerJoin('m.categorie', 'c')
-            ->addSelect('c')
             ->orderBy('m.nom', 'ASC');
 
-        if ($categorieId) {
-            $qb->andWhere('c.id = :categorie')
-                ->setParameter('categorie', $categorieId);
+        if ($categorie) {
+            $qb->andWhere('m.categorie = :categorie')
+                ->setParameter('categorie', $categorie);
         }
 
         if ($etat) {
@@ -37,7 +35,7 @@ class MaterielRepository extends ServiceEntityRepository
         }
 
         if ($motCle) {
-            $qb->andWhere('m.nom LIKE :motCle OR m.reference LIKE :motCle OR m.description LIKE :motCle')
+            $qb->andWhere('m.nom LIKE :motCle OR m.reference LIKE :motCle')
                 ->setParameter('motCle', '%'.$motCle.'%');
         }
 

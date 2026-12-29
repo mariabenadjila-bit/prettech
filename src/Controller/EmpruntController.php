@@ -25,7 +25,7 @@ final class EmpruntController extends AbstractController
     public function index(EmpruntRepository $empruntRepository): Response
     {
         return $this->render('emprunt/index.html.twig', [
-            'emprunts' => $empruntRepository->findTous(),
+            'emprunts' => $empruntRepository->findBy([], ['dateEmprunt' => 'DESC']),
         ]);
     }
 
@@ -47,7 +47,8 @@ final class EmpruntController extends AbstractController
             return $this->redirectToRoute('emprunt_index');
         }
 
-        return $this->render('emprunt/new.html.twig', [
+        return $this->render('formulaire.html.twig', [
+            'titre' => 'Enregistrer un emprunt',
             'form' => $form,
         ]);
     }

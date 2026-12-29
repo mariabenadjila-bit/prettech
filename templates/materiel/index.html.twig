@@ -8,13 +8,13 @@
 
     <form method="get" action="{{ path('materiel_index') }}" class="row g-2 mb-3">
         <div class="col-md">
-            <input type="search" name="q" value="{{ motCle }}" class="form-control" placeholder="Mot-clé" aria-label="Mot-clé">
+            <input type="search" name="q" value="{{ app.request.query.get('q') }}" class="form-control" placeholder="Mot-clé" aria-label="Mot-clé">
         </div>
         <div class="col-md">
             <select name="categorie" class="form-select" aria-label="Catégorie">
                 <option value="">Toutes les catégories</option>
                 {% for categorie in categories %}
-                    <option value="{{ categorie.id }}" {{ categorie.id == categorieId ? 'selected' }}>{{ categorie.libelle }}</option>
+                    <option value="{{ categorie.id }}" {{ categorie.id == app.request.query.get('categorie') ? 'selected' }}>{{ categorie.libelle }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -22,7 +22,7 @@
             <select name="etat" class="form-select" aria-label="État">
                 <option value="">Tous les états</option>
                 {% for libelle, valeur in etats %}
-                    <option value="{{ valeur }}" {{ valeur == etat ? 'selected' }}>{{ libelle }}</option>
+                    <option value="{{ valeur }}" {{ valeur == app.request.query.get('etat') ? 'selected' }}>{{ libelle }}</option>
                 {% endfor %}
             </select>
         </div>
@@ -32,30 +32,20 @@
         </div>
     </form>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Référence</th>
-                <th>Nom</th>
-                <th>Catégorie</th>
-                <th>État</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for materiel in materiels %}
-                <tr>
-                    <td>{{ materiel.reference }}</td>
-                    <td>{{ materiel.nom }}</td>
-                    <td>{{ materiel.categorie.libelle }}</td>
-                    <td>{{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}</td>
-                    <td><a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir la fiche</a></td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="5">Aucun matériel à afficher.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="row g-3">
+        {% for materiel in materiels %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        {{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}
+                        <h2 class="h5 mt-2">{{ materiel.nom }}</h2>
+                        <p class="text-secondary">{{ materiel.reference }} - {{ materiel.categorie.libelle }}</p>
+                        <a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir la fiche</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun matériel à afficher.</p>
+        {% endfor %}
+    </div>
 {% endblock %}

@@ -7,7 +7,6 @@ use App\Entity\Emprunteur;
 use App\Entity\Materiel;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,21 +14,19 @@ class EmpruntType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Sans type précisé (null), Symfony le déduit de l'entité
         $builder
             ->add('materiel', EntityType::class, [
                 'label' => 'Matériel',
                 'class' => Materiel::class,
-                'choice_label' => fn (Materiel $materiel) => $materiel->getReference().' - '.$materiel->getNom(),
-                'placeholder' => 'Choisir un matériel',
+                'choice_label' => 'nom',
             ])
             ->add('emprunteur', EntityType::class, [
-                'label' => 'Emprunteur',
                 'class' => Emprunteur::class,
-                'choice_label' => fn (Emprunteur $emprunteur) => $emprunteur->getPrenom().' '.$emprunteur->getNom(),
-                'placeholder' => 'Choisir un emprunteur',
+                'choice_label' => 'email',
             ])
-            ->add('dateEmprunt', DateType::class, ['label' => "Date d'emprunt", 'input' => 'datetime_immutable'])
-            ->add('dateRetourPrevue', DateType::class, ['label' => 'Date de retour prévue', 'input' => 'datetime_immutable'])
+            ->add('dateEmprunt', null, ['label' => "Date d'emprunt"])
+            ->add('dateRetourPrevue', null, ['label' => 'Date de retour prévue'])
         ;
     }
 

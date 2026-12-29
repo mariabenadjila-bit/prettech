@@ -37,7 +37,8 @@ final class EmprunteurController extends AbstractController
             return $this->redirectToRoute('emprunteur_index');
         }
 
-        return $this->render('emprunteur/new.html.twig', [
+        return $this->render('formulaire.html.twig', [
+            'titre' => 'Ajouter un emprunteur',
             'form' => $form,
         ]);
     }

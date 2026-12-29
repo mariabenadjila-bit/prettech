@@ -18,17 +18,12 @@ final class MaterielController extends AbstractController
     public function index(Request $request, MaterielRepository $materielRepository, CategorieRepository $categorieRepository): Response
     {
         // Les filtres arrivent dans l'URL : /materiels?categorie=1&etat=en_service&q=dell
-        $categorieId = (int) $request->query->get('categorie');
-        $etat = $request->query->get('etat');
-        $motCle = $request->query->get('q');
+        $filtres = $request->query;
 
         return $this->render('materiel/index.html.twig', [
-            'materiels' => $materielRepository->findByFiltres($categorieId, $etat, $motCle),
-            'categories' => $categorieRepository->findBy([], ['libelle' => 'ASC']),
+            'materiels' => $materielRepository->findByFiltres($filtres->get('categorie'), $filtres->get('etat'), $filtres->get('q')),
+            'categories' => $categorieRepository->findAll(),
             'etats' => Materiel::ETATS,
-            'categorieId' => $categorieId,
-            'etat' => $etat,
-            'motCle' => $motCle,
         ]);
     }
 
@@ -57,7 +52,8 @@ final class MaterielController extends AbstractController
             return $this->redirectToRoute('materiel_index');
         }
 
-        return $this->render('materiel/new.html.twig', [
+        return $this->render('formulaire.html.twig', [
+            'titre' => 'Ajouter un matériel',
             'form' => $form,
         ]);
     }
@@ -76,9 +72,9 @@ final class MaterielController extends AbstractController
             return $this->redirectToRoute('materiel_show', ['id' => $materiel->getId()]);
         }
 
-        return $this->render('materiel/edit.html.twig', [
+        return $this->render('formulaire.html.twig', [
+            'titre' => 'Modifier un matériel',
             'form' => $form,
-            'materiel' => $materiel,
         ]);
     }
 
@@ -87,20 +83,14 @@ final class MaterielController extends AbstractController
     {
         if (!$this->isCsrfTokenValid('supprimer'.$materiel->getId(), $request->request->get('_token'))) {
             $this->addFlash('danger', 'Jeton CSRF invalide, veuillez réessayer.');
-
-            return $this->redirectToRoute('materiel_show', ['id' => $materiel->getId()]);
-        }
-
-        if (!$materiel->getEmprunts()->isEmpty()) {
+        } elseif (!$materiel->getEmprunts()->isEmpty()) {
             $this->addFlash('danger', 'Ce matériel possède des emprunts : il ne peut pas être supprimé.');
+        } else {
+            $entityManager->remove($materiel);
+            $entityManager->flush();
 
-            return $this->redirectToRoute('materiel_show', ['id' => $materiel->getId()]);
+            $this->addFlash('success', 'Le matériel a été supprimé.');
         }
-
-        $entityManager->remove($materiel);
-        $entityManager->flush();
-
-        $this->addFlash('success', 'Le matériel a été supprimé.');
 
         return $this->redirectToRoute('materiel_index');
     }

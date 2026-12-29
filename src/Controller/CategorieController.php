@@ -37,7 +37,8 @@ final class CategorieController extends AbstractController
             return $this->redirectToRoute('categorie_index');
         }
 
-        return $this->render('categorie/new.html.twig', [
+        return $this->render('formulaire.html.twig', [
+            'titre' => 'Ajouter une catégorie',
             'form' => $form,
         ]);
     }

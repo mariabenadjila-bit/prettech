@@ -17,6 +17,25 @@ cd prettech
 composer install
 ```
 
+Créer un fichier `.env.local` à la racine (jamais versionné) avec la connexion MySQL, en adaptant l'utilisateur, le mot de passe et la version du serveur :
+
+```dotenv
+DATABASE_URL="mysql://root:motdepasse@127.0.0.1:3306/prettech?serverVersion=8.0.32&charset=utf8mb4"
+```
+
+Créer la base, puis les tables avec les migrations :
+
+```bash
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate
+```
+
+Charger les données de démonstration (ou importer le fichier dans phpMyAdmin). Le script vide les tables avant de les remplir :
+
+```bash
+mysql -u root -p prettech < sql/donnees.sql
+```
+
 ## Lancer l'application
 
 ```bash

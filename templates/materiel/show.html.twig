@@ -9,13 +9,13 @@
         <dt>Référence</dt>
         <dd>{{ materiel.reference }}</dd>
         <dt>Catégorie</dt>
-        <dd>{{ materiel.categorie }}</dd>
+        <dd>{{ materiel.categorie.libelle }}</dd>
         <dt>Description</dt>
-        <dd>{{ materiel.description }}</dd>
+        <dd>{{ materiel.description ?? 'Non renseignée' }}</dd>
         <dt>Date d'achat</dt>
-        <dd>{{ materiel.dateAchat|date('d/m/Y') }}</dd>
+        <dd>{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Non renseignée' }}</dd>
         <dt>Valeur</dt>
-        <dd>{{ materiel.valeur|number_format(2, ',', ' ') }} €</dd>
+        <dd>{{ materiel.valeur ? materiel.valeur|number_format(2, ',', ' ') ~ ' €' : 'Non renseignée' }}</dd>
     </dl>
 
     <a class="btn btn-secondary" href="{{ path('materiel_index') }}">Retour à la liste</a>

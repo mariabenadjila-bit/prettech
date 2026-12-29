@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un emprunteur - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un emprunteur</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-secondary" href="{{ path('emprunteur_index') }}">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

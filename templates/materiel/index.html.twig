@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>Matériels</h1>
+    <a class="btn btn-success mb-3" href="{{ path('materiel_new') }}">Ajouter un matériel</a>
 
     <form method="get" action="{{ path('materiel_index') }}" class="row g-2 mb-3">
         <div class="col-md">

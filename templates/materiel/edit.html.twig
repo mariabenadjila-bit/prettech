@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un matériel - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Modifier un matériel</h1>
+
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-primary">Enregistrer</button>
+        <a class="btn btn-secondary" href="{{ path('materiel_show', {id: materiel.id}) }}">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

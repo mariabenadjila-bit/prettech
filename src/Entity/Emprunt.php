@@ -6,6 +6,7 @@ use App\Repository\EmpruntRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: EmpruntRepository::class)]
 class Emprunt
@@ -101,5 +102,24 @@ class Emprunt
         $this->dateRetour = $dateRetour;
 
         return $this;
+    }
+
+    // Appelée automatiquement à la validation du formulaire d'emprunt
+    #[Assert\Callback]
+    public function verifierMaterielDisponible(ExecutionContextInterface $context): void
+    {
+        if (null === $this->materiel) {
+            return;
+        }
+
+        if ('en_service' !== $this->materiel->getEtat()) {
+            $context->buildViolation('Ce matériel est en réparation ou hors service : il ne peut pas être emprunté.')
+                ->atPath('materiel')
+                ->addViolation();
+        } elseif ($this->materiel->estEmprunte()) {
+            $context->buildViolation("Ce matériel est déjà emprunté et n'a pas encore été rendu.")
+                ->atPath('materiel')
+                ->addViolation();
+        }
     }
 }

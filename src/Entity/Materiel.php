@@ -158,4 +158,16 @@ class Materiel
     {
         return $this->emprunts;
     }
+
+    // Un emprunt sans date de retour est un emprunt en cours
+    public function estEmprunte(): bool
+    {
+        foreach ($this->emprunts as $emprunt) {
+            if (null === $emprunt->getDateRetour()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

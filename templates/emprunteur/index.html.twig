@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunteurs - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Emprunteurs</h1>
+    <a class="btn btn-success mb-3" href="{{ path('emprunteur_new') }}">Ajouter un emprunteur</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emprunteur in emprunteurs %}
+                <tr>
+                    <td>{{ emprunteur.nom }}</td>
+                    <td>{{ emprunteur.prenom }}</td>
+                    <td>{{ emprunteur.email }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Aucun emprunteur.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

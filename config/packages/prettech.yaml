@@ -1,0 +1,7 @@
+# Messages de validation en français
+framework:
+    default_locale: fr
+
+# Formulaires affichés avec le thème Bootstrap 5
+twig:
+    form_themes: ['bootstrap_5_layout.html.twig']

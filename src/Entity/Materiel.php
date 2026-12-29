@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\MaterielRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -52,6 +54,15 @@ class Materiel
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
     private ?Categorie $categorie = null;
+
+    /** @var Collection<int, Emprunt> */
+    #[ORM\OneToMany(targetEntity: Emprunt::class, mappedBy: 'materiel')]
+    private Collection $emprunts;
+
+    public function __construct()
+    {
+        $this->emprunts = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -140,5 +151,11 @@ class Materiel
         $this->categorie = $categorie;
 
         return $this;
+    }
+
+    /** @return Collection<int, Emprunt> */
+    public function getEmprunts(): Collection
+    {
+        return $this->emprunts;
     }
 }

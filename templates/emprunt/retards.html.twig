@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Retards - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Emprunts en retard</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Matériel</th>
+                <th>Emprunteur</th>
+                <th>Email</th>
+                <th>Emprunté le</th>
+                <th>Retour prévu le</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for emprunt in emprunts %}
+                <tr>
+                    <td><a href="{{ path('materiel_show', {id: emprunt.materiel.id}) }}">{{ emprunt.materiel.reference }} - {{ emprunt.materiel.nom }}</a></td>
+                    <td>{{ emprunt.emprunteur.prenom }} {{ emprunt.emprunteur.nom }}</td>
+                    <td>{{ emprunt.emprunteur.email }}</td>
+                    <td>{{ emprunt.dateEmprunt|date('d/m/Y') }}</td>
+                    <td class="text-danger">{{ emprunt.dateRetourPrevue|date('d/m/Y') }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun retard.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

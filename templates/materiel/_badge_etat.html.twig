@@ -1,0 +1,7 @@
+{% if etat == 'en_service' %}
+    <span class="badge text-bg-success">En service</span>
+{% elseif etat == 'en_reparation' %}
+    <span class="badge text-bg-warning">En réparation</span>
+{% else %}
+    <span class="badge text-bg-danger">Hors service</span>
+{% endif %}

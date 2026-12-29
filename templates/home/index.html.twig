@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Bienvenue sur PrêtTech</h1>
+    <p>Gestion du parc de matériel de l'école et de ses emprunts.</p>
+    <a class="btn btn-primary" href="{{ path('materiel_index') }}">Voir les matériels</a>
+{% endblock %}

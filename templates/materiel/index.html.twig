@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Matériels - PrêtTech{% endblock %}
+
+{% block body %}
+    <h1>Matériels</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Référence</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>État</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for materiel in materiels %}
+                <tr>
+                    <td>{{ materiel.reference }}</td>
+                    <td>{{ materiel.nom }}</td>
+                    <td>{{ materiel.categorie }}</td>
+                    <td>{{ include('materiel/_badge_etat.html.twig', {etat: materiel.etat}) }}</td>
+                    <td><a href="{{ path('materiel_show', {id: materiel.id}) }}">Voir la fiche</a></td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Aucun matériel à afficher.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

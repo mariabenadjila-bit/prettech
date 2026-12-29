@@ -11,6 +11,6 @@ final class HomeController extends AbstractController
     #[Route('/', name: 'app_home', methods: ['GET'])]
     public function index(): Response
     {
-        return new Response('<h1>Bienvenue sur PrêtTech</h1>');
+        return $this->render('home/index.html.twig');
     }
 }
